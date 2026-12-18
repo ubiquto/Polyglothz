@@ -1,0 +1,13 @@
+# Optional speech-to-text front end. Install only when you want voice input:
+#   .\.venv\Scripts\python.exe -m pip install -r api/requirements-asr.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# faster-whisper runs Whisper on CTranslate2: MIT licensed, no network access
+# after the model is downloaded once, and comfortable on an 8 GB laptop GPU.
+# ctranslate2 / av (PyAV decoder) / onnxruntime (silero VAD) come in as
+# transitive dependencies, so they are not pinned here on purpose.
+faster-whisper>=1.2.0
+
+# Weights (3.1 GB, large-v3) are not a pip package. Fetch once:
+#   https://hf-mirror.com/Systran/faster-whisper-large-v3/resolve/main/model.bin
+# plus config.json, preprocessor_config.json, tokenizer.json, vocabulary.json
+# into models/faster-whisper-large-v3/ and set ASR_MODEL_PATH if you move it.

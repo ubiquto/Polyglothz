@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 添加语言 / 贡献音色
+    url: https://github.com/ubiquto/Polyglothz/blob/main/docs/contributing-languages.md
+    about: 目录命名、打包格式、安装位置。
+  - name: 🧪 自己训练模型的方案
+    url: https://github.com/ubiquto/Polyglothz/blob/main/docs/adding-language-resources.zh.md
+    about: TTS / ASR / 翻译三条路线，含数据准备与验证清单。

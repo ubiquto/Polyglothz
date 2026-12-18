@@ -1,0 +1,46 @@
+name: ✨ 功能建议
+description: 想要的新能力，或现有功能哪里别扭
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么
+      description: 说场景，不用说方案。谁在什么时候卡住了？
+      placeholder: 在菜市场跟摊主说话，环境很吵，识别一直断句，一句话被切成三段翻译。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望它怎么工作
+      description: 界面放哪、怎么触发、结果长什么样。有参考产品也可以说。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 试过的替代办法
+      description: 现在怎么绕过去的，为什么不够用。
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 这个功能主要落在哪
+      options:
+        - Android App
+        - 桌面 API
+        - 语言资源 / 音色
+        - 文档
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 对你有多重要
+      options:
+        - "有了更好"
+        - "明显改善我的使用"
+        - "没有它我用不下去"
+    validations:
+      required: true

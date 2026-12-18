@@ -1,0 +1,14 @@
+# Text-only runtime. Speech-to-text lives in requirements-asr.txt and is optional.
+fastapi>=0.95.0
+uvicorn[standard]>=0.21.0
+pydantic>=1.10.7
+transformers>=4.28.0
+sentencepiece>=0.1.99
+sacremoses>=0.0.53
+requests>=2.28.2
+huggingface_hub>=0.20
+python-multipart
+
+# torch is installed separately for local setups, because the CUDA build comes
+# from download.pytorch.org rather than PyPI. CPU builds work from PyPI.
+torch>=2.0.0

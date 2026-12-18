@@ -1,0 +1,671 @@
+{
+  "total": 109,
+  "by_engine": {
+    "none": [
+      "acehnese",
+      "afrikaans",
+      "amharic",
+      "asturian",
+      "awadhi",
+      "azerbaijani",
+      "basque",
+      "belarusian",
+      "bhojpuri",
+      "bosnian",
+      "central_kurdish",
+      "croatian",
+      "dyula",
+      "esperanto",
+      "estonian",
+      "galician",
+      "georgian",
+      "guarani",
+      "igbo",
+      "irish",
+      "javanese",
+      "luxembourgish",
+      "macedonian",
+      "maltese",
+      "manipuri",
+      "northern_sotho",
+      "nyanja",
+      "pashto",
+      "scottish_gaelic",
+      "serbian",
+      "sindhi",
+      "sinhala",
+      "slovak",
+      "uzbek",
+      "wolof",
+      "zulu"
+    ],
+    "mms": [
+      "akan",
+      "albanian",
+      "assamese",
+      "bambara",
+      "bengali",
+      "bulgarian",
+      "burmese",
+      "cebuano",
+      "ewe",
+      "filipino",
+      "fulah",
+      "gujarati",
+      "haitian_creole",
+      "hausa",
+      "hebrew",
+      "hungarian",
+      "indonesian",
+      "kannada",
+      "khmer",
+      "lao",
+      "maithili",
+      "malagasy",
+      "malay",
+      "malayalam",
+      "marathi",
+      "mongolian",
+      "oriya",
+      "oromo",
+      "polish",
+      "punjabi",
+      "romanian",
+      "russian",
+      "shona",
+      "somali",
+      "swahili",
+      "tamil",
+      "thai",
+      "turkish",
+      "yoruba"
+    ],
+    "piper": [
+      "arabic",
+      "armenian",
+      "catalan",
+      "chinese_simplified",
+      "chinese_traditional",
+      "czech",
+      "danish",
+      "dutch",
+      "english",
+      "finnish",
+      "french",
+      "german",
+      "greek",
+      "hindi",
+      "icelandic",
+      "italian",
+      "kazakh",
+      "latvian",
+      "lithuanian",
+      "nepali",
+      "norwegian",
+      "persian",
+      "portuguese",
+      "slovenian",
+      "spanish",
+      "swedish",
+      "telugu",
+      "ukrainian",
+      "urdu",
+      "vietnamese",
+      "welsh"
+    ],
+    "melo": [
+      "japanese",
+      "korean"
+    ],
+    "coqui": [
+      "uyghur"
+    ]
+  },
+  "rows": [
+    {
+      "language": "acehnese",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "afrikaans",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "akan",
+      "engine": "mms",
+      "voice": "mms-aka"
+    },
+    {
+      "language": "albanian",
+      "engine": "mms",
+      "voice": "mms-sqi"
+    },
+    {
+      "language": "amharic",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "arabic",
+      "engine": "piper",
+      "voice": "ar"
+    },
+    {
+      "language": "armenian",
+      "engine": "piper",
+      "voice": "hy"
+    },
+    {
+      "language": "assamese",
+      "engine": "mms",
+      "voice": "mms-asm"
+    },
+    {
+      "language": "asturian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "awadhi",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "azerbaijani",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "bambara",
+      "engine": "mms",
+      "voice": "mms-bam"
+    },
+    {
+      "language": "basque",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "belarusian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "bengali",
+      "engine": "mms",
+      "voice": "mms-ben"
+    },
+    {
+      "language": "bhojpuri",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "bosnian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "bulgarian",
+      "engine": "mms",
+      "voice": "mms-bul"
+    },
+    {
+      "language": "burmese",
+      "engine": "mms",
+      "voice": "mms-mya"
+    },
+    {
+      "language": "catalan",
+      "engine": "piper",
+      "voice": "ca"
+    },
+    {
+      "language": "cebuano",
+      "engine": "mms",
+      "voice": "mms-ceb"
+    },
+    {
+      "language": "central_kurdish",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "chinese_simplified",
+      "engine": "piper",
+      "voice": "zh"
+    },
+    {
+      "language": "chinese_traditional",
+      "engine": "piper",
+      "voice": "zh"
+    },
+    {
+      "language": "croatian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "czech",
+      "engine": "piper",
+      "voice": "cs"
+    },
+    {
+      "language": "danish",
+      "engine": "piper",
+      "voice": "da"
+    },
+    {
+      "language": "dutch",
+      "engine": "piper",
+      "voice": "nl"
+    },
+    {
+      "language": "dyula",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "english",
+      "engine": "piper",
+      "voice": "en"
+    },
+    {
+      "language": "esperanto",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "estonian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "ewe",
+      "engine": "mms",
+      "voice": "mms-ewe"
+    },
+    {
+      "language": "filipino",
+      "engine": "mms",
+      "voice": "mms-tgl"
+    },
+    {
+      "language": "finnish",
+      "engine": "piper",
+      "voice": "fi"
+    },
+    {
+      "language": "french",
+      "engine": "piper",
+      "voice": "fr"
+    },
+    {
+      "language": "fulah",
+      "engine": "mms",
+      "voice": "mms-ful"
+    },
+    {
+      "language": "galician",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "georgian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "german",
+      "engine": "piper",
+      "voice": "de"
+    },
+    {
+      "language": "greek",
+      "engine": "piper",
+      "voice": "el"
+    },
+    {
+      "language": "guarani",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "gujarati",
+      "engine": "mms",
+      "voice": "mms-guj"
+    },
+    {
+      "language": "haitian_creole",
+      "engine": "mms",
+      "voice": "mms-hat"
+    },
+    {
+      "language": "hausa",
+      "engine": "mms",
+      "voice": "mms-hau"
+    },
+    {
+      "language": "hebrew",
+      "engine": "mms",
+      "voice": "mms-heb"
+    },
+    {
+      "language": "hindi",
+      "engine": "piper",
+      "voice": "hi"
+    },
+    {
+      "language": "hungarian",
+      "engine": "mms",
+      "voice": "mms-hun"
+    },
+    {
+      "language": "icelandic",
+      "engine": "piper",
+      "voice": "is"
+    },
+    {
+      "language": "igbo",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "indonesian",
+      "engine": "mms",
+      "voice": "mms-ind"
+    },
+    {
+      "language": "irish",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "italian",
+      "engine": "piper",
+      "voice": "it"
+    },
+    {
+      "language": "japanese",
+      "engine": "melo",
+      "voice": "ja"
+    },
+    {
+      "language": "javanese",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "kannada",
+      "engine": "mms",
+      "voice": "mms-kan"
+    },
+    {
+      "language": "kazakh",
+      "engine": "piper",
+      "voice": "kk"
+    },
+    {
+      "language": "khmer",
+      "engine": "mms",
+      "voice": "mms-khm"
+    },
+    {
+      "language": "korean",
+      "engine": "melo",
+      "voice": "ko"
+    },
+    {
+      "language": "lao",
+      "engine": "mms",
+      "voice": "mms-lao"
+    },
+    {
+      "language": "latvian",
+      "engine": "piper",
+      "voice": "lv"
+    },
+    {
+      "language": "lithuanian",
+      "engine": "piper",
+      "voice": "lt"
+    },
+    {
+      "language": "luxembourgish",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "macedonian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "maithili",
+      "engine": "mms",
+      "voice": "mms-mai"
+    },
+    {
+      "language": "malagasy",
+      "engine": "mms",
+      "voice": "mms-mlg"
+    },
+    {
+      "language": "malay",
+      "engine": "mms",
+      "voice": "mms-zlm"
+    },
+    {
+      "language": "malayalam",
+      "engine": "mms",
+      "voice": "mms-mal"
+    },
+    {
+      "language": "maltese",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "manipuri",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "marathi",
+      "engine": "mms",
+      "voice": "mms-mar"
+    },
+    {
+      "language": "mongolian",
+      "engine": "mms",
+      "voice": "mms-mon"
+    },
+    {
+      "language": "nepali",
+      "engine": "piper",
+      "voice": "ne"
+    },
+    {
+      "language": "northern_sotho",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "norwegian",
+      "engine": "piper",
+      "voice": "no"
+    },
+    {
+      "language": "nyanja",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "oriya",
+      "engine": "mms",
+      "voice": "mms-ory"
+    },
+    {
+      "language": "oromo",
+      "engine": "mms",
+      "voice": "mms-orm"
+    },
+    {
+      "language": "pashto",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "persian",
+      "engine": "piper",
+      "voice": "fa"
+    },
+    {
+      "language": "polish",
+      "engine": "mms",
+      "voice": "mms-pol"
+    },
+    {
+      "language": "portuguese",
+      "engine": "piper",
+      "voice": "pt"
+    },
+    {
+      "language": "punjabi",
+      "engine": "mms",
+      "voice": "mms-pan"
+    },
+    {
+      "language": "romanian",
+      "engine": "mms",
+      "voice": "mms-ron"
+    },
+    {
+      "language": "russian",
+      "engine": "mms",
+      "voice": "mms-rus"
+    },
+    {
+      "language": "scottish_gaelic",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "serbian",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "shona",
+      "engine": "mms",
+      "voice": "mms-sna"
+    },
+    {
+      "language": "sindhi",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "sinhala",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "slovak",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "slovenian",
+      "engine": "piper",
+      "voice": "sl"
+    },
+    {
+      "language": "somali",
+      "engine": "mms",
+      "voice": "mms-som"
+    },
+    {
+      "language": "spanish",
+      "engine": "piper",
+      "voice": "es"
+    },
+    {
+      "language": "swahili",
+      "engine": "mms",
+      "voice": "mms-swh"
+    },
+    {
+      "language": "swedish",
+      "engine": "piper",
+      "voice": "sv"
+    },
+    {
+      "language": "tamil",
+      "engine": "mms",
+      "voice": "mms-tam"
+    },
+    {
+      "language": "telugu",
+      "engine": "piper",
+      "voice": "te"
+    },
+    {
+      "language": "thai",
+      "engine": "mms",
+      "voice": "mms-tha"
+    },
+    {
+      "language": "turkish",
+      "engine": "mms",
+      "voice": "mms-tur"
+    },
+    {
+      "language": "ukrainian",
+      "engine": "piper",
+      "voice": "uk"
+    },
+    {
+      "language": "urdu",
+      "engine": "piper",
+      "voice": "ur"
+    },
+    {
+      "language": "uyghur",
+      "engine": "coqui",
+      "voice": "ug"
+    },
+    {
+      "language": "uzbek",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "vietnamese",
+      "engine": "piper",
+      "voice": "vi"
+    },
+    {
+      "language": "welsh",
+      "engine": "piper",
+      "voice": "cy"
+    },
+    {
+      "language": "wolof",
+      "engine": "",
+      "voice": ""
+    },
+    {
+      "language": "yoruba",
+      "engine": "mms",
+      "voice": "mms-yor"
+    },
+    {
+      "language": "zulu",
+      "engine": "",
+      "voice": ""
+    }
+  ]
+}

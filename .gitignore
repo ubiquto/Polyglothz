@@ -1,0 +1,95 @@
+# --- Secrets / local config ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Models (downloaded at runtime, too large for git) ---
+api/lid.176.bin
+nllb-model/*
+!nllb-model/.gitkeep
+models/
+.wheels/
+*.argosmodel
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Docker volumes / caches ---
+.docker/
+nllb-cache/
+
+# --- Android build outputs ---
+android/.gradle/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+android/.idea/
+android/app/src/main/assets/paraformer/
+android/app/src/main/assets/voices/
+android/*.apk
+*.apk
+
+# --- Android model / packaged asset staging dirs (hundreds of MB each) ---
+# every underscore-prefixed entry under android/ is a local build/output artifact
+android/_*/
+android/_*
+android/voice_assets/
+# unreferenced local .aar experiments (sherpa is pulled from Maven)
+android/libs/
+
+# --- Local diagnostics / scratch ---
+/tmp/
+/_*
+_temp*/
+_tmp*/
+_tts_out/
+/_*_tree.json
+*.bak
+*.orig
+
+# --- Extra virtualenvs (only .venv/ was covered) ---
+.venv*/
+venv*/
+nltk_data/
+
+# --- Vendored / downloaded source trees (see README for how to fetch) ---
+third_party/
+
+# --- A/B voice samples: regenerated locally by scripts/tts_*.py, never committed ---
+# only the Seed-VC reference clip ships, because api/voice_worker.py defaults to it
+docs/voice-tuning/**
+!docs/voice-tuning/seedvc/ref_user.wav
+
+# --- Throwaway captures from manual testing ---
+/test_*.wav
+/test_*.webm
+/ui-clone-final.png

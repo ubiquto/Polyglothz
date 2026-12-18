@@ -1,0 +1,65 @@
+name: 🌍 贡献语言包 / 音色包
+description: 上传自己做的 TTS 音色、识别或翻译模型，给项目加一种语言
+title: "[Language]: "
+labels: ["language-pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不用写代码也能贡献语言。做法见 [添加语言指南](https://github.com/ubiquto/Polyglothz/blob/main/docs/contributing-languages.md)。
+        提之前请先确认下面几项，尤其是**许可**——项目会把你的包一起分发，许可必须允许再分发。
+  - type: input
+    id: language
+    attributes:
+      label: 语言 / 方言
+      description: 名称 + 语言码（NLLB 码或 ISO-639 都行）。方言请写清是哪个地区的。
+      placeholder: "维吾尔语（伊犁口音）— uig_Arab"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 这是哪一类资源
+      options:
+        - TTS 音色（Piper / VITS / MMS）
+        - 语音识别模型
+        - 翻译模型
+        - 音色补充包（多语言打包）
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: 体积与目录名
+      description: 解压后多大，目录准备叫什么（App 认 `piper_<码>` / `mms_<码>`）。
+      placeholder: "约 63 MB，目录名 piper_ug"
+    validations:
+      required: true
+  - type: textarea
+    id: samples
+    attributes:
+      label: 试听 / 试译样本
+      description: 贴 2-3 句原始音频链接或识别结果，方便别人判断质量。
+  - type: input
+    id: source
+    attributes:
+      label: 训练数据来源
+      description: 公开语料、自己录的、还是微调别人的模型。涉及真人录音请说明是否取得同意。
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: 许可
+      description: 项目以 MIT 分发代码，但模型各自保留原许可；CC-BY-NC 的包只能非商业使用。
+      options:
+        - MIT / Apache-2.0（可商用）
+        - CC-BY-NC（仅非商业）
+        - 其他（请在下方说明）
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 其他说明
+      description: 已知缺陷、适用场景、希望怎么署名。

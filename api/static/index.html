@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Translator</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --line: #e3e8ee;
+    --ink: #1b2430;
+    --muted: #6b7787;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --danger: #b42318;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px 40px; }
+
+  header {
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; padding: 4px 10px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+  }
+  .badge b { color: var(--ink); font-weight: 600; }
+  .badge.ok { background: var(--accent-soft); border-color: #cbe8e2; color: #0b5f58; }
+  .badge.warn { background: #fdf3e2; border-color: #f3ddb4; color: #8a5a00; }
+
+  button {
+    font: inherit; cursor: pointer; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    padding: 7px 13px; transition: background .15s, border-color .15s, opacity .15s;
+  }
+  button:hover:not(:disabled) { border-color: #c9d3de; background: #fafbfc; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+    padding: 10px 22px;
+  }
+  button.primary:hover:not(:disabled) { background: #0c655e; border-color: #0c655e; }
+  button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 8px; }
+  button.ghost:hover:not(:disabled) { background: #eef1f4; border-color: transparent; color: var(--ink); }
+  button.ghost.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  button.ghost.on:hover:not(:disabled) { background: #d7ece8; }
+
+  .panes {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 14px; align-items: stretch;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    display: flex; flex-direction: column; min-height: 330px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .card-head {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); background: #fbfcfd;
+  }
+  select {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+    border: 1px solid transparent; background: transparent; border-radius: 8px;
+    padding: 4px 6px; max-width: 320px; cursor: pointer;
+  }
+  select:hover { border-color: var(--line); background: #fff; }
+  select:focus { outline: 2px solid var(--accent-soft); border-color: #b9ddd7; }
+  .head-note { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+
+  textarea {
+    flex: 1; width: 100%; border: 0; resize: none; padding: 14px 15px;
+    font: inherit; font-size: 15.5px; line-height: 1.65; color: var(--ink);
+    background: transparent; outline: none; min-height: 210px;
+  }
+  textarea::placeholder { color: #a7b1be; }
+  textarea[readonly] { color: #123f3a; }
+
+  .card-foot {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-top: 1px solid var(--line); background: #fbfcfd;
+    font-size: 12.5px; color: var(--muted); min-height: 44px;
+  }
+  .card-foot .spacer { margin-left: auto; }
+  .over { color: var(--danger); font-weight: 600; }
+
+  .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 2px; }
+  .swap {
+    width: 38px; height: 38px; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; color: var(--muted);
+  }
+  .swap svg { width: 17px; height: 17px; }
+
+  .msg {
+    margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: 13.5px;
+    display: none; border: 1px solid transparent;
+  }
+  .msg.show { display: block; }
+  .msg.err { background: #fdf2f0; border-color: #f5c9c1; color: var(--danger); }
+  .msg.info { background: var(--accent-soft); border-color: #cbe8e2; color: #0b5f58; }
+
+  dialog {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 0;
+    width: min(460px, 92vw); color: var(--ink); box-shadow: 0 18px 48px rgba(16,24,40,.16);
+  }
+  dialog::backdrop { background: rgba(16, 24, 40, .38); }
+  .dlg-body { padding: 18px 20px; }
+  .dlg-body h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .dlg-body p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .dlg-body input {
+    width: 100%; font: inherit; font-size: 13.5px; padding: 9px 11px;
+    border: 1px solid var(--line); border-radius: 9px; background: #fbfcfd; color: var(--ink);
+  }
+  .dlg-body input:focus { outline: 2px solid var(--accent-soft); border-color: #b9ddd7; }
+  .dlg-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 0 20px 18px; }
+
+  .hint { margin-top: 16px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .hint code { background: #eef1f4; padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+  /* speech input */
+  #btnMic.rec { color: #fff; background: #c0392b; border-color: #c0392b; }
+  #btnMic.rec::after {
+    content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px;
+    border-radius: 50%; background: #fff; animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  #btnMic[disabled], #btnAudio[disabled] { opacity: .55; cursor: progress; }
+
+  @media (max-width: 880px) {
+    .panes { grid-template-columns: 1fr; }
+    .mid { flex-direction: row; padding: 2px 0; }
+    .swap svg { transform: rotate(90deg); }
+    .card { min-height: 240px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span><span id="title">Local Translator</span></div>
+    <div class="badges">
+      <span class="badge" id="badgeDevice"><b>—</b></span>
+      <span class="badge" id="badgeMode"><b>—</b></span>
+      <span class="badge" id="badgeKey" role="button" tabindex="0" title="设置 API 密钥">🔑 <b>—</b></span>
+      <button class="ghost" id="btnLang" title="切换界面语言">EN</button>
+    </div>
+  </header>
+
+  <div class="panes">
+    <section class="card">
+      <div class="card-head">
+        <select id="srcLang" aria-label="源语言"></select>
+        <span class="head-note" id="srcNote"></span>
+      </div>
+      <textarea id="input" dir="auto" placeholder="在此输入或粘贴要翻译的文本…" spellcheck="false"></textarea>
+      <div class="card-foot">
+        <span id="count">0 / 5000</span>
+        <span class="spacer"></span>
+        <button class="ghost" id="btnMic" title="语音输入">🎤 语音</button>
+        <input type="file" id="fileAudio" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac" hidden>
+        <button class="ghost" id="btnAudio" title="上传音频文件">音频</button>
+        <button class="ghost" id="btnClear">清空</button>
+      </div>
+    </section>
+
+    <div class="mid">
+      <button class="swap" id="btnSwap" title="交换语言">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>
+        </svg>
+      </button>
+      <button class="primary" id="btnGo">翻译</button>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <select id="tgtLang" aria-label="目标语言"></select>
+        <span class="head-note" id="tgtNote"></span>
+      </div>
+      <textarea id="output" readonly placeholder="译文会显示在这里…"></textarea>
+      <div class="card-foot">
+        <span id="meta"></span>
+        <span class="spacer"></span>
+        <button class="ghost" id="btnVoiceClone" title="用训练好的音色朗读">🎙 我的声音</button>
+        <button class="ghost" id="btnSpeak" title="朗读译文">🔊 朗读</button>
+        <button class="ghost" id="btnCopy">复制</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <p class="hint" id="hint"></p>
+</div>
+
+<dialog id="keyDialog">
+  <div class="dlg-body">
+    <h3 id="dlgTitle">设置 API 密钥</h3>
+    <p id="dlgDesc">密钥在项目的 .env 文件里，字段名 API_SECRET_KEY。只保存在本机浏览器中。</p>
+    <input id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="API_SECRET_KEY">
+  </div>
+  <div class="dlg-foot">
+    <button id="dlgCancel">取消</button>
+    <button class="primary" id="dlgSave">保存</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var STR = {
+    zh: {
+      title: "Local Translator",
+      auto: "自动检测",
+      go: "翻译",
+      going: "翻译中…",
+      clear: "清空",
+      copy: "复制",
+      copied: "已复制",
+      inputPh: "在此输入或粘贴要翻译的文本…",
+      outputPh: "译文会显示在这里…",
+      detected: "检测到：",
+      keySet: "密钥已设置",
+      keyUnset: "未设密钥",
+      online: "本机 GPU",
+      offline: "离线运行",
+      hint: "Ctrl + Enter 翻译 · 模型完全跑在本机，文本不出网",
+      dlgTitle: "设置 API 密钥",
+      dlgDesc: "密钥在项目的 .env 文件里，字段名 API_SECRET_KEY。只保存在本机浏览器中。",
+      cancel: "取消",
+      save: "保存",
+      errKey: "密钥不正确或未设置，点右上角 🔑 填一下。",
+      errLong: "文本超过上限（5000 字符），请分段翻译。",
+      errModel: "模型还没加载完，等几秒再试。",
+      errNet: "连不上服务，确认窗口里正在运行 run.ps1。",
+      errOther: "翻译失败：",
+      empty: "先输入点内容。",
+      swapNoAuto: "源语言是自动检测，先选一个具体语言再交换。",
+      mic: "🎤 语音", micRec: "⏹ 结束", micHint: "点击开始录音，再点一次结束并识别",
+      audio: "音频", audioHint: "上传一段音频文件来识别",
+      asrRecording: "正在录音…说完点「结束」。",
+      asrWait: "正在识别，请稍候…",
+      asrLang: "语音 · ",
+      asrNone: "没听到清晰的话音，再试一次或靠近麦克风。",
+      asrFail: "语音识别失败：",
+      asrNA: "语音识别未就绪：模型没装好或文件缺失。",
+      asrLangNA: "当前离线语音模型还不支持这个语言。换成中文、英语或维吾尔语试试，或先输入文字。",
+      asrNoMic: "拿不到麦克风权限，或者浏览器不支持录音。",
+      asrNoRec: "这个浏览器不支持录音，可以改用「音频」上传。",
+      speak: "🔊 朗读",
+      speaking: "合成中…",
+      speakFail: "朗读失败：",
+      speakNA: "这个语言还没有离线语音。目前支持：维吾尔语、哈萨克语、中文、英语；其它 Piper 语言放进 models 文件夹就能加上。",
+      speakNoText: "先翻译出结果再朗读。",
+      clone: "🎙 原声",
+      cloneOn: "🎙 我的声音",
+      cloneHint: "默认用你自己的音色朗读；点一下切回原声。",
+      cloneNA: "音色服务没启动，这句先用原声。要恢复请运行 scripts\\start-voice.vbs。",
+      cloneLangNA: "你的音色模型只训练了维吾尔语和哈萨克语，这个语言暂时用原声（硬套会变成电流声）。",
+      cloning: "换声…"
+    },
+    en: {
+      title: "Local Translator",
+      auto: "Auto-detect",
+      go: "Translate",
+      going: "Translating…",
+      clear: "Clear",
+      copy: "Copy",
+      copied: "Copied",
+      inputPh: "Type or paste text to translate…",
+      outputPh: "Translation appears here…",
+      detected: "Detected: ",
+      keySet: "Key set",
+      keyUnset: "No key",
+      online: "Local GPU",
+      offline: "Offline",
+      hint: "Ctrl + Enter to translate · runs entirely on this machine, nothing leaves it",
+      dlgTitle: "Set API key",
+      dlgDesc: "The key lives in the project .env file as API_SECRET_KEY. Stored only in this browser.",
+      cancel: "Cancel",
+      save: "Save",
+      errKey: "Missing or invalid API key. Click 🔑 in the top right.",
+      errLong: "Text exceeds the 5000 character limit, split it up.",
+      errModel: "Model still loading, retry in a few seconds.",
+      errNet: "Cannot reach the service. Is run.ps1 running?",
+      errOther: "Translation failed: ",
+      empty: "Nothing to translate yet.",
+      swapNoAuto: "Source is auto-detect. Pick a concrete language before swapping.",
+      mic: "🎤 Speak", micRec: "⏹ Stop", micHint: "Click to record, click again to stop and transcribe",
+      audio: "Audio", audioHint: "Upload an audio file to transcribe",
+      asrRecording: "Recording… say it, then press Stop.",
+      asrWait: "Transcribing, one moment…",
+      asrLang: "Speech · ",
+      asrNone: "No clear speech detected. Try again, closer to the mic.",
+      asrFail: "Speech recognition failed: ",
+      asrNA: "Speech is not ready: model missing or not installed.",
+      asrLangNA: "The offline speech model does not cover this language yet. Try Chinese, English or Uyghur, or type the text.",
+      asrNoMic: "No microphone permission, or this browser cannot record.",
+      asrNoRec: "This browser cannot record. Use the Audio upload instead.",
+      speak: "🔊 Speak",
+      speaking: "Synthesising…",
+      speakFail: "Playback failed: ",
+      speakNA: "No offline voice for this language yet. Available: Uyghur, Kazakh, Chinese, English; any other Piper language works once its ONNX is in models/.",
+      speakNoText: "Translate something first, then speak it.",
+      clone: "🎙 Stock voice",
+      cloneOn: "🎙 My voice",
+      cloneHint: "Speaks with your trained timbre by default; tap to use the stock voice.",
+      cloneNA: "Voice service is down, so this line used the stock voice. Start scripts\\start-voice.vbs to restore it.",
+      cloneLangNA: "Your timbre model was trained on Uyghur and Kazakh only, so this language keeps the stock voice (forcing it sounds like a modem).",
+      cloning: "Cloning…"
+    }
+  };
+
+  // [code, display name, english name] — the english name is shown as a suffix
+  // so every entry is readable even if you cannot read that script.
+  var COMMON = [
+    ["auto", "auto", ""],
+    ["chinese_simplified", "中文（简体）", "Chinese (Simplified)"],
+    ["chinese_traditional", "中文（繁體）", "Chinese (Traditional)"],
+    ["english", "English", "English"],
+    ["japanese", "日本語", "Japanese"],
+    ["korean", "한국어", "Korean"],
+    ["french", "Français", "French"],
+    ["german", "Deutsch", "German"],
+    ["spanish", "Español", "Spanish"],
+    ["portuguese", "Português", "Portuguese"],
+    ["italian", "Italiano", "Italian"],
+    ["russian", "Русский", "Russian"],
+    ["arabic", "العربية", "Arabic"],
+    ["uyghur", "ئۇيغۇرچە", "Uyghur"],
+    ["hindi", "हिन्दी", "Hindi"],
+    ["thai", "ไทย", "Thai"],
+    ["vietnamese", "Tiếng Việt", "Vietnamese"],
+    ["turkish", "Türkçe", "Turkish"],
+    ["dutch", "Nederlands", "Dutch"],
+    ["polish", "Polski", "Polish"],
+    ["ukrainian", "Українська", "Ukrainian"],
+    ["indonesian", "Bahasa Indonesia", "Indonesian"],
+    ["kazakh", "Қазақша", "Kazakh"],
+    ["mongolian", "Монгол", "Mongolian"],
+    ["persian", "فارسی", "Persian"],
+    ["urdu", "اردو", "Urdu"],
+    ["uzbek", "Oʻzbekcha", "Uzbek"],
+    ["azerbaijani", "Azərbaycanca", "Azerbaijani"]
+  ];
+
+  var LANGS = { zh: "zh", en: "en" };
+  var uiLang = (localStorage.getItem("nllb.uiLang") || (navigator.language || "zh").slice(0, 2)) === "en" ? "en" : "zh";
+  var key = localStorage.getItem("nllb.key") || "";
+  var limit = 5000;
+  var busy = false;
+  var lastDetected = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("input"), output = $("output"), srcSel = $("srcLang"), tgtSel = $("tgtLang");
+  var msgBox = $("msg"), btnGo = $("btnGo"), count = $("count"), meta = $("meta");
+
+  function t(k) { return (STR[uiLang] && STR[uiLang][k]) || STR.zh[k] || k; }
+
+  function showMsg(text, kind) {
+    if (!text) { msgBox.className = "msg"; msgBox.textContent = ""; return; }
+    msgBox.className = "msg show " + (kind || "err");
+    msgBox.textContent = text;
+  }
+
+  function headers() {
+    var h = { "Content-Type": "application/json" };
+    if (key) h["X-API-Key"] = key;
+    return h;
+  }
+
+  function prettyName(name) {
+    return name.replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+
+  function fillSelect(sel, items, selected) {
+    sel.innerHTML = "";
+    items.forEach(function (pair) {
+      var o = document.createElement("option");
+      o.value = pair[0];
+      o.textContent = pair[1];
+      sel.appendChild(o);
+    });
+    if (selected) sel.value = selected;
+    if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+  }
+
+  // Right-to-left target languages, by the language names used as select values.
+  var RTL_LANGS = ["arabic", "uyghur", "urdu", "hebrew", "persian", "sindhi", "pashto", "central_kurdish"];
+
+  function langLabel(display, english) {
+    if (!english) return display;
+    if (english.toLowerCase() === display.toLowerCase()) return display;
+    return display + " · " + english;
+  }
+
+  function commonList() {
+    return COMMON.map(function (p) {
+      var display = p[0] === "auto" ? t("auto") : p[1];
+      return [p[0], langLabel(display, p[2])];
+    });
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = uiLang === "en" ? "en" : "zh-CN";
+    $("title").textContent = t("title");
+    document.title = t("title");
+    $("btnGo").textContent = busy ? t("going") : t("go");
+    $("btnClear").textContent = t("clear");
+    $("btnCopy").textContent = t("copy");
+    if (!$("btnSpeak").disabled) { $("btnSpeak").textContent = t("speak"); }
+    $("btnSpeak").title = t("speak");
+    paintClone();
+    $("btnAudio").textContent = t("audio");
+    $("btnAudio").title = t("audioHint");
+    if (!mediaRec) { $("btnMic").textContent = t("mic"); $("btnMic").title = t("micHint"); }
+    input.placeholder = t("inputPh");
+    output.placeholder = t("outputPh");
+    $("hint").innerHTML = t("hint") + " · <code>" + location.origin + "/ui</code>";
+    $("btnLang").textContent = uiLang === "zh" ? "EN" : "中";
+    $("dlgTitle").textContent = t("dlgTitle");
+    $("dlgDesc").textContent = t("dlgDesc");
+    $("dlgCancel").textContent = t("cancel");
+    $("dlgSave").textContent = t("save");
+
+    var srcVal = srcSel.value || "auto";
+    var tgtVal = tgtSel.value || "english";
+    fillSelect(srcSel, commonList(), srcVal);
+    fillSelect(tgtSel, commonList().filter(function (p) { return p[0] !== "auto"; }), tgtVal);
+    paintKey();
+  }
+
+  function paintKey() {
+    var b = $("badgeKey");
+    b.className = "badge " + (key ? "ok" : "warn");
+    b.innerHTML = "🔑 <b>" + (key ? t("keySet") : t("keyUnset")) + "</b>";
+  }
+
+  function paintHealth() {
+    fetch("/health", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (h) {
+      var dev = h.device === "cuda" ? "CUDA" : "CPU";
+      $("badgeDevice").className = "badge ok";
+      $("badgeDevice").innerHTML = "<b>" + dev + "</b>";
+      $("badgeMode").className = "badge " + (h.offline ? "ok" : "");
+      $("badgeMode").textContent = h.offline ? t("offline") : "online";
+      if (typeof h.max_input_chars === "number" && h.max_input_chars > 0) limit = h.max_input_chars;
+      paintCount();
+    }).catch(function () {
+      $("badgeDevice").className = "badge warn";
+      $("badgeDevice").innerHTML = "<b>offline?</b>";
+    });
+  }
+
+  function paintCount() {
+    var n = input.value.length;
+    count.textContent = n + " / " + limit;
+    count.className = n > limit ? "over" : "";
+  }
+
+  function loadLanguages() {
+    if (!key) return;
+    fetch("/languages", { headers: headers(), cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.languages) return;
+        var names = Object.keys(d.languages).sort();
+        var srcVal = srcSel.value, tgtVal = tgtSel.value;
+        var byCode = {};
+        COMMON.forEach(function (p) { byCode[p[0]] = p; });
+        var opts = names.map(function (n) {
+          var known = byCode[n];
+          if (known) return [n, langLabel(known[1], known[2])];
+          return [n, prettyName(n)];
+        });
+        var autoOpt = [["auto", t("auto")]];
+        fillSelect(srcSel, autoOpt.concat(opts), srcVal);
+        fillSelect(tgtSel, opts, tgtVal);
+        srcSel.value = srcVal || "auto";
+        tgtSel.value = tgtVal || "english";
+      })
+      .catch(function () {});
+  }
+
+  function setBusy(state) {
+    busy = state;
+    btnGo.disabled = state;
+    btnGo.textContent = state ? t("going") : t("go");
+  }
+
+  function failMessage(status, detail) {
+    if (status === 401 || status === 403) return t("errKey");
+    if (status === 413) return t("errLong");
+    if (status === 503) return t("errModel");
+    if (status === 0 || status === -1) return t("errNet");
+    return t("errOther") + (typeof detail === "string" ? detail : JSON.stringify(detail));
+  }
+
+  function doTranslate() {
+    if (busy) return;
+    var text = input.value.trim();
+    if (!text) { showMsg(t("empty"), "info"); return; }
+    if (!key) { showMsg(t("errKey"), "err"); openKeyDialog(); return; }
+
+    showMsg("");
+    setBusy(true);
+    var payload = { text: text, target_lang: tgtSel.value };
+    if (srcSel.value && srcSel.value !== "auto") payload.source_lang = srcSel.value;
+
+    var started = Date.now();
+    fetch("/translate", { method: "POST", headers: headers(), body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.text().then(function (raw) {
+          var data;
+          try { data = raw ? JSON.parse(raw) : {}; } catch (e) { data = { detail: raw }; }
+          return { status: r.status, ok: r.ok, data: data };
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) { showMsg(failMessage(res.status, res.data && res.data.detail), "err"); return; }
+        output.value = res.data.translated_text || "";
+        output.dir = RTL_LANGS.indexOf(tgtSel.value) >= 0 ? "rtl" : "ltr";
+        lastDetected = res.data.detected_language || "";
+        var ms = Date.now() - started;
+        meta.textContent = ms + " ms";
+        var label = res.data.source_lang_iso || res.data.source_lang || "";
+        if (srcSel.value === "auto" && lastDetected && !srcNoteText) {
+          setSrcNote(t("detected") + (label || lastDetected));
+        }
+      })
+      .catch(function () { showMsg(t("errNet"), "err"); })
+      .then(function () { setBusy(false); });
+  }
+
+  function swapLangs() {
+    if (srcSel.value === "auto") { showMsg(t("swapNoAuto"), "info"); return; }
+    var s = srcSel.value, g = tgtSel.value;
+    srcSel.value = g;
+    tgtSel.value = s;
+    var text = input.value;
+    input.value = output.value || text;
+    output.value = "";
+    paintCount();
+  }
+
+  function copyOut() {
+    var text = output.value;
+    if (!text) return;
+    var done = function () {
+      $("btnCopy").textContent = t("copied");
+      setTimeout(function () { $("btnCopy").textContent = t("copy"); }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+
+  var speakAudio = null;
+  var speakUrl = null;
+
+  // "My voice" is the default; the toggle only exists to fall back to the
+  // stock MMS / SAPI voice when someone wants it.
+  var cloneOn = true;
+  try {
+    var savedClone = localStorage.getItem("cloneVoice");
+    if (savedClone === "0") { cloneOn = false; }
+  } catch (e) {}
+
+  function paintClone() {
+    var b = $("btnVoiceClone");
+    if (!b) return;
+    b.textContent = cloneOn ? t("cloneOn") : t("clone");
+    b.title = t("cloneHint");
+    if (cloneOn) { b.classList.add("on"); } else { b.classList.remove("on"); }
+  }
+
+  function toggleClone() {
+    cloneOn = !cloneOn;
+    try { localStorage.setItem("cloneVoice", cloneOn ? "1" : "0"); } catch (e) {}
+    paintClone();
+    if (cloneOn && speakAudio) { try { speakAudio.pause(); } catch (e) {} }
+    if (!cloneOn) { showMsg(t("cloneHint"), "info"); } else { showMsg(""); }
+  }
+
+  function speakOut() {
+    var text = output.value.trim();
+    if (!text) { showMsg(t("speakNoText"), "info"); return; }
+    if (!key) { showMsg(t("errKey"), "err"); openKeyDialog(); return; }
+
+    var btn = $("btnSpeak");
+    if (speakAudio) { try { speakAudio.pause(); } catch (e) {} }
+    btn.disabled = true;
+    btn.textContent = cloneOn ? t("cloning") : t("speaking");
+
+    fetch("/speak", {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        text: text,
+        language: tgtSel.value,
+        voice: cloneOn ? "clone" : null
+      })
+    })
+      .then(function (r) {
+        if (r.ok) {
+          var usedClone = r.headers.get("X-TTS-Voice") === "user-clone";
+          var skipped = r.headers.get("X-TTS-Clone-Skipped");
+          if (cloneOn && !usedClone) { showMsg(skipped ? t("cloneLangNA") : t("cloneNA"), "err"); }
+          return r.blob();
+        }
+        return r.text().then(function (raw) {
+          var detail = raw;
+          try { detail = JSON.parse(raw).detail || raw; } catch (e) {}
+          throw new Error(detail);
+        });
+      })
+      .then(function (blob) {
+        if (speakUrl) { URL.revokeObjectURL(speakUrl); }
+        speakUrl = URL.createObjectURL(blob);
+        speakAudio = new Audio(speakUrl);
+        speakAudio.play();
+      })
+      .catch(function (err) {
+        var msg = String((err && err.message) || err);
+        if (msg.indexOf("Voice clone") >= 0 || msg.indexOf("clone service") >= 0) { showMsg(t("cloneNA"), "err"); }
+        else if (msg.indexOf("No offline voice") >= 0) { showMsg(t("speakNA"), "info"); }
+        else { showMsg(t("speakFail") + msg, "err"); }
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = t("speak");
+      });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function openKeyDialog() {
+    $("keyInput").value = key || "";
+    if (typeof $("keyDialog").showModal === "function") $("keyDialog").showModal();
+    else $("keyDialog").setAttribute("open", "");
+    setTimeout(function () { $("keyInput").focus(); }, 30);
+  }
+
+  function closeKeyDialog() {
+    if (typeof $("keyDialog").close === "function") $("keyDialog").close();
+    else $("keyDialog").removeAttribute("open");
+  }
+
+  function saveKey() {
+    var v = $("keyInput").value.trim();
+    if (!v) return;
+    key = v;
+    localStorage.setItem("nllb.key", v);
+    paintKey();
+    closeKeyDialog();
+    showMsg("");
+    loadLanguages();
+  }
+
+  function toggleLang() {
+    uiLang = uiLang === "zh" ? "en" : "zh";
+    localStorage.setItem("nllb.uiLang", uiLang);
+    applyI18n();
+    paintHealth();
+  }
+
+  // --- speech input (faster-whisper behind POST /transcribe) ---
+  var mediaRec = null, recChunks = [], asrBusy = false, srcNoteText = "";
+
+  function setSrcNote(text) {
+    srcNoteText = text || "";
+    $("srcNote").textContent = srcNoteText;
+  }
+
+  function asrFailMessage(status, detail) {
+    if (status === 401 || status === 403) return t("errKey");
+    if (status === 503) return t("asrNA");
+    if (status === 422) {
+      if (typeof detail === "string" && detail.indexOf("not available offline") >= 0) return t("asrLangNA");
+      return t("asrNone");
+    }
+    if (status === 0 || status === -1) return t("errNet");
+    return t("asrFail") + (typeof detail === "string" ? detail : JSON.stringify(detail));
+  }
+
+  function sendAudio(blob, filename) {
+    if (asrBusy) return;
+    if (!key) { showMsg(t("errKey"), "err"); openKeyDialog(); return; }
+    asrBusy = true;
+    $("btnMic").disabled = true;
+    $("btnAudio").disabled = true;
+    showMsg(t("asrWait"), "info");
+    var url = "/transcribe";
+    if (srcSel.value && srcSel.value !== "auto") {
+      url += "?language=" + encodeURIComponent(srcSel.value);
+    }
+    var fd = new FormData();
+    fd.append("file", blob, filename);
+    var h = {};
+    if (key) h["X-API-Key"] = key;
+    var started = Date.now();
+    fetch(url, { method: "POST", headers: h, body: fd })
+      .then(function (r) {
+        return r.text().then(function (raw) {
+          var data;
+          try { data = raw ? JSON.parse(raw) : {}; } catch (e) { data = { detail: raw }; }
+          return { status: r.status, ok: r.ok, data: data };
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) { showMsg(asrFailMessage(res.status, res.data && res.data.detail), "err"); return; }
+        var text = (res.data && res.data.text) || "";
+        if (!text) { showMsg(t("asrNone"), "err"); return; }
+        input.value = text;
+        paintCount();
+        setSrcNote(t("asrLang") + (res.data.language || "?") + " · " + ((Date.now() - started) / 1000).toFixed(1) + " s");
+        showMsg("");
+        doTranslate();
+      })
+      .catch(function () { showMsg(t("errNet"), "err"); })
+      .then(function () { asrBusy = false; $("btnMic").disabled = false; $("btnAudio").disabled = false; });
+  }
+
+  function startRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      showMsg(t("asrNoRec"), "err");
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mime = "";
+      ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].forEach(function (m) {
+        if (!mime && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m;
+      });
+      mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      recChunks = [];
+      mediaRec.ondataavailable = function (e) { if (e.data && e.data.size) recChunks.push(e.data); };
+      mediaRec.onstop = function () {
+        stream.getTracks().forEach(function (tr) { tr.stop(); });
+        var type = (mediaRec && mediaRec.mimeType) || "audio/webm";
+        var blob = new Blob(recChunks, { type: type });
+        $("btnMic").classList.remove("rec");
+        $("btnMic").textContent = t("mic");
+        mediaRec = null;
+        if (blob.size < 1200) { showMsg(t("asrNone"), "err"); return; }
+        sendAudio(blob, type.indexOf("mp4") >= 0 ? "speech.m4a" : "speech.webm");
+      };
+      mediaRec.start();
+      $("btnMic").classList.add("rec");
+      $("btnMic").textContent = t("micRec");
+      showMsg(t("asrRecording"), "info");
+    }).catch(function () { showMsg(t("asrNoMic"), "err"); });
+  }
+
+  // --- wiring ---
+  btnGo.addEventListener("click", doTranslate);
+  $("btnSwap").addEventListener("click", swapLangs);
+  $("btnCopy").addEventListener("click", copyOut);
+  $("btnSpeak").addEventListener("click", speakOut);
+  $("btnVoiceClone").addEventListener("click", toggleClone);
+  $("btnClear").addEventListener("click", function () {
+    input.value = ""; output.value = ""; meta.textContent = ""; showMsg(""); paintCount(); setSrcNote(""); input.focus();
+  });
+  $("btnLang").addEventListener("click", toggleLang);
+  $("btnMic").addEventListener("click", function () {
+    if (mediaRec && mediaRec.state === "recording") mediaRec.stop();
+    else startRecording();
+  });
+  $("btnAudio").addEventListener("click", function () { $("fileAudio").click(); });
+  $("fileAudio").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    this.value = "";
+    if (f) sendAudio(f, f.name || "audio.wav");
+  });
+  $("badgeKey").addEventListener("click", openKeyDialog);
+  $("badgeKey").addEventListener("keydown", function (e) { if (e.key === "Enter") openKeyDialog(); });
+  $("dlgCancel").addEventListener("click", closeKeyDialog);
+  $("dlgSave").addEventListener("click", saveKey);
+  $("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") saveKey(); });
+  input.addEventListener("input", paintCount);
+  input.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); doTranslate(); }
+  });
+
+  // persisted language pair
+  var savedSrc = localStorage.getItem("nllb.src");
+  var savedTgt = localStorage.getItem("nllb.tgt");
+  applyI18n();
+  if (savedSrc) srcSel.value = savedSrc;
+  if (savedTgt) tgtSel.value = savedTgt;
+  srcSel.addEventListener("change", function () { localStorage.setItem("nllb.src", srcSel.value); });
+  tgtSel.addEventListener("change", function () { localStorage.setItem("nllb.tgt", tgtSel.value); });
+
+  paintCount();
+  paintHealth();
+  loadLanguages();
+  if (!key) { showMsg(uiLang === "zh" ? "第一次使用，点右上角 🔑 填入 API 密钥。" : "First run: click 🔑 in the top right and paste your API key.", "info"); }
+  input.focus();
+})();
+</script>
+</body>
+</html>

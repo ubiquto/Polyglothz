@@ -1,0 +1,60 @@
+[
+  {
+    "language": "ru",
+    "ok": true,
+    "bytes": 155180,
+    "engine": "mms"
+  },
+  {
+    "language": "ko",
+    "ok": false,
+    "detail": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "language": "th",
+    "ok": true,
+    "bytes": 124716,
+    "engine": "mms"
+  },
+  {
+    "language": "tr",
+    "ok": true,
+    "bytes": 135212,
+    "engine": "mms"
+  },
+  {
+    "language": "pl",
+    "ok": true,
+    "bytes": 135212,
+    "engine": "mms"
+  },
+  {
+    "language": "vi",
+    "ok": true,
+    "bytes": 102956,
+    "engine": "piper"
+  },
+  {
+    "language": "km",
+    "ok": true,
+    "bytes": 145196,
+    "engine": "mms"
+  },
+  {
+    "language": "sw",
+    "ok": true,
+    "bytes": 140844,
+    "engine": "mms"
+  },
+  {
+    "language": "ha",
+    "ok": true,
+    "bytes": 114732,
+    "engine": "mms"
+  },
+  {
+    "language": "am",
+    "ok": false,
+    "detail": "HTTP Error 500: Internal Server Error"
+  }
+]

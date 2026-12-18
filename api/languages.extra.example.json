@@ -1,0 +1,9 @@
+{
+  "_comment": "示例文件。要使用，请复制为 languages.extra.json（去掉 .example），然后只保留你需要的条目。键是 NLLB-200 语言代码，值是写进翻译提示词里的语言显示名。此处的条目会合并进 hymt.py / hymt3.py 的内置表，同名可覆盖内置显示名。注意：这里只是注册语言名，模型本身必须支持该语言才能翻译（NLLB-200 支持 200+，Hy-MT3 支持 102 种）。",
+  "bod_Tibt": "藏语",
+  "mon_Cyrl": "Mongolian",
+  "hau_Latn": "Hausa",
+  "yor_Latn": "Yoruba",
+  "zul_Latn": "Zulu",
+  "kin_Latn": "Kinyarwanda"
+}

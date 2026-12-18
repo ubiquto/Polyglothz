@@ -1,0 +1,70 @@
+name: 🐛 问题反馈
+description: 翻译错、朗读不对、闪退、装不上——都记在这里
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填得越具体越好。涉及「翻译/识别结果不对」时，**请把原文和错误译文都贴出来**，只看截图没法复现。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 出问题的是哪一端
+      options:
+        - Android App（手机上的 APK）
+        - 桌面 API（api/ 里的 Python 服务）
+        - 文档或脚本
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 你期望的结果，和实际看到的结果。
+      placeholder: 同传页说「你能听到我吗」，英语→维吾尔语，出来的是「مېنى ئاڭلاپ تۇرامسىز؟」，但朗读读成了另一句。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 按顺序写清点哪里、说什么、选哪两种语言。能稳定复现最好。
+      placeholder: |
+        1. 打开 App，进「同传」页
+        2. 左边选 English，右边选 ئۇيغۇرچە
+        3. 点开始，说「Can you hear me?」
+        4. 译文正确，但点朗读没有声音
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 手机型号 + Android 版本；服务端则写系统 + 显卡 + Python 版本。
+      placeholder: 荣耀 90 Pro / Android 14；或 Windows 11 + RTX 4060 + Python 3.10
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: 版本
+      description: APK 版本（设置页可见）；跑源码就写 commit 短哈希。
+      placeholder: v0.1.1（全内置）或 15a7939
+  - type: dropdown
+    id: voices
+    attributes:
+      label: 装过音色补充包吗
+      description: 就是拷进 files/tts/ 的那 43 套。
+      options:
+        - 没装，只用 APK 内置的
+        - 装了补充包
+        - 自己加过别的音色
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或报错
+      description: 服务端的堆栈、`adb logcat` 的片段。文字优先，别只发截图。
+      render: text

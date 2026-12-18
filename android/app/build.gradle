@@ -1,0 +1,109 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.zzh.translator'
+    compileSdk 34
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId "com.zzh.translator"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Side-loaded distribution only: signing with the debug keystore keeps
+            // "install and run" working without a private key to pass around.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.8'
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            // kuromoji-core and kuromoji-ipadic ship the same metadata files.
+            pickFirsts += ['META-INF/CONTRIBUTORS.md', 'META-INF/LICENSE.md',
+                           'META-INF/NOTICE.md']
+        }
+        jniLibs {
+            pickFirsts += ['**/*.so']
+        }
+    }
+
+    androidResources {
+        // Stored, not deflated: the graphs are read through openFd for length
+        // checks, and re-inflating 1.7 GB on every install buys nothing.
+        noCompress += ['onnx', 'gguf', 'bin', 'txt']
+    }
+
+    // Both payloads are big enough to make every build slow, so each is opt-in:
+    //   gradle assembleRelease -PbundleModels -PbundleVoices
+    // -PbundleVoices alone would ship all 43 packs (~2.7 GB, since the lang
+    // folders are junctions and aapt follows them). Override the set with
+    //   -PvoiceSet=_bundle_voices
+    sourceSets {
+        main {
+            if (project.hasProperty('bundleVoices')) {
+                def vName = project.findProperty('voiceSet') ?: 'voice_assets'
+                assets.srcDirs += new File(rootDir, vName)
+            }
+            if (project.hasProperty('bundleModels')) {
+                assets.srcDirs += new File(rootDir, '_bundle')
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2024.02.02')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'com.xdcobra.sherpa:sherpa-onnx:1.12.24'
+    // Japanese G2P: kanji -> katakana reading with part of speech, pure Java,
+    // offline ipadic. Used to feed the MeloTTS Japanese frontend.
+    implementation 'com.atilika.kuromoji:kuromoji-ipadic:0.9.0'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-tooling-preview'
+}

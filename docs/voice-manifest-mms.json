@@ -1,0 +1,179 @@
+{
+  "ru": {
+    "kind": "rus",
+    "status": "ok"
+  },
+  "bg": {
+    "kind": "bul",
+    "status": "ok"
+  },
+  "am": {
+    "kind": "amh",
+    "status": "ok"
+  },
+  "bn": {
+    "kind": "ben",
+    "status": "ok"
+  },
+  "fil": {
+    "kind": "tgl",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "he": {
+    "kind": "heb",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "gu": {
+    "kind": "guj",
+    "status": "ok"
+  },
+  "ha": {
+    "kind": "hau",
+    "status": "ok"
+  },
+  "hu": {
+    "kind": "hun",
+    "status": "ok"
+  },
+  "kn": {
+    "kind": "kan",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "km": {
+    "kind": "khm",
+    "status": "ok"
+  },
+  "id": {
+    "kind": "ind",
+    "status": "ok"
+  },
+  "lo": {
+    "kind": "lao",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "ml": {
+    "kind": "mal",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "ko": {
+    "kind": "kor",
+    "status": "ok"
+  },
+  "ky": {
+    "kind": "kir",
+    "status": "ok"
+  },
+  "mn": {
+    "kind": "mon",
+    "status": "ok"
+  },
+  "mr": {
+    "kind": "mar",
+    "status": "ok"
+  },
+  "ms": {
+    "kind": "zlm",
+    "status": "ok"
+  },
+  "my": {
+    "kind": "mya",
+    "status": "ok"
+  },
+  "pa": {
+    "kind": "pan",
+    "status": "ok"
+  },
+  "pl": {
+    "kind": "pol",
+    "status": "ok"
+  },
+  "ro": {
+    "kind": "ron",
+    "status": "ok"
+  },
+  "so": {
+    "kind": "som",
+    "status": "ok"
+  },
+  "ta": {
+    "kind": "tam",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "sw": {
+    "kind": "swh",
+    "status": "ok"
+  },
+  "tr": {
+    "kind": "tur",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "sq": {
+    "kind": "sqi",
+    "status": "ok"
+  },
+  "th": {
+    "kind": "tha",
+    "status": "ok"
+  },
+  "yo": {
+    "kind": "yor",
+    "status": "ok"
+  },
+  "asm": {
+    "kind": "asm",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "ceb": {
+    "kind": "ceb",
+    "status": "ok",
+    "mb": 138.5
+  },
+  "bam": {
+    "kind": "bam",
+    "status": "ok"
+  },
+  "aka": {
+    "kind": "aka",
+    "status": "ok"
+  },
+  "ewe": {
+    "kind": "ewe",
+    "status": "ok"
+  },
+  "hat": {
+    "kind": "hat",
+    "status": "ok"
+  },
+  "ful": {
+    "kind": "ful",
+    "status": "ok"
+  },
+  "mai": {
+    "kind": "mai",
+    "status": "ok"
+  },
+  "orm": {
+    "kind": "orm",
+    "status": "ok"
+  },
+  "mlg": {
+    "kind": "mlg",
+    "status": "ok"
+  },
+  "ory": {
+    "kind": "ory",
+    "status": "ok"
+  },
+  "sna": {
+    "kind": "sna",
+    "status": "ok"
+  }
+}
